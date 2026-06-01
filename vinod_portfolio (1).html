@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Vinod Pedakota — Java Full Stack Developer</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+
+:root{
+  --bg-deep:#07080f;
+  --bg-mid:#0d0f1e;
+  --glass:#ffffff0d;
+  --glass-hover:#ffffff17;
+  --glass-border:#ffffff1a;
+  --glass-border-hover:#ffffff35;
+  --blue:#4f7fff;
+  --blue-bright:#6b93ff;
+  --violet:#a78bfa;
+  --cyan:#22d3ee;
+  --orange:#fb923c;
+  --white:#fff;
+  --text-1:rgba(255,255,255,0.95);
+  --text-2:rgba(255,255,255,0.62);
+  --text-3:rgba(255,255,255,0.35);
+  --radius-lg:20px;
+  --radius-xl:28px;
+  --font-d:'Syne',sans-serif;
+  --font-b:'DM Sans',sans-serif;
+  --glow-blue:rgba(79,127,255,0.28);
+  --glow-violet:rgba(167,139,250,0.22);
+}
+
+html{scroll-behavior:smooth}
+
+body{
+  font-family:var(--font-b);
+  background:var(--bg-deep);
+  color:var(--text-1);
+  line-height:1.65;
+  overflow-x:hidden;
+  min-height:100vh;
+}
+
+/* ── BACKGROUND ORBS ── */
+.bg-orbs{
+  position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;
+}
+.orb{
+  position:absolute;border-radius:50%;filter:blur(90px);opacity:0.55;
+}
+.orb-1{width:600px;height:600px;background:radial-gradient(circle,rgba(79,127,255,0.35),transparent 70%);top:-150px;right:-100px;animation:drift1 18s ease-in-out infinite alternate;}
+.orb-2{width:500px;height:500px;background:radial-gradient(circle,rgba(167,139,250,0.28),transparent 70%);bottom:-100px;left:-120px;animation:drift2 22s ease-in-out infinite alternate;}
+.orb-3{width:350px;height:350px;background:radial-gradient(circle,rgba(34,211,238,0.18),transparent 70%);top:40%;left:40%;animation:drift3 15s ease-in-out infinite alternate;}
+
+@keyframes drift1{to{transform:translate(-60px,80px)}}
+@keyframes drift2{to{transform:translate(80px,-60px)}}
+@keyframes drift3{to{transform:translate(-40px,60px)}}
+
+/* ── GLASS MIXIN ── */
+.glass{
+  background:var(--glass);
+  backdrop-filter:blur(18px) saturate(160%);
+  -webkit-backdrop-filter:blur(18px) saturate(160%);
+  border:1px solid var(--glass-border);
+  border-radius:var(--radius-xl);
+  transition:background .25s,border-color .25s,transform .25s,box-shadow .25s;
+}
+.glass:hover{
+  background:var(--glass-hover);
+  border-color:var(--glass-border-hover);
+}
+
+/* ── NAV ── */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:200;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0.9rem 3rem;
+  background:rgba(7,8,15,0.65);
+  backdrop-filter:blur(24px) saturate(180%);
+  -webkit-backdrop-filter:blur(24px) saturate(180%);
+  border-bottom:1px solid var(--glass-border);
+}
+.nav-logo{
+  font-family:var(--font-d);font-weight:800;font-size:1.2rem;
+  color:var(--white);text-decoration:none;letter-spacing:-0.03em;
+  background:linear-gradient(135deg,var(--blue-bright),var(--violet));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.nav-links{display:flex;gap:2rem;list-style:none;}
+.nav-links a{
+  font-size:0.85rem;font-weight:500;color:var(--text-2);
+  text-decoration:none;letter-spacing:0.03em;transition:color .2s;
+}
+.nav-links a:hover{color:var(--white);}
+
+/* ── HERO ── */
+.hero{
+  position:relative;z-index:1;
+  min-height:100vh;
+  display:grid;grid-template-columns:1fr 1fr;
+  align-items:center;
+  padding:8rem 3rem 5rem;
+  gap:3rem;
+}
+.hero-available{
+  display:inline-flex;align-items:center;gap:0.5rem;
+  font-size:0.75rem;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;
+  color:var(--cyan);
+  background:rgba(34,211,238,0.1);
+  border:1px solid rgba(34,211,238,0.25);
+  padding:0.35rem 1rem;border-radius:999px;
+  margin-bottom:1.5rem;
+}
+.pulse{
+  width:7px;height:7px;border-radius:50%;background:var(--cyan);
+  animation:pulse 2s ease-in-out infinite;
+}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:0.5;transform:scale(1.4)}}
+
+.hero-name{
+  font-family:var(--font-d);
+  font-size:clamp(2.8rem,5vw,5rem);
+  font-weight:800;line-height:1.0;letter-spacing:-0.04em;
+  margin-bottom:1.2rem;
+  background:linear-gradient(135deg,#fff 30%,var(--blue-bright) 65%,var(--violet) 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.hero-role{
+  font-size:1rem;font-weight:400;color:var(--text-2);
+  margin-bottom:0.6rem;letter-spacing:0.02em;
+}
+.hero-desc{
+  font-size:1rem;font-weight:300;color:var(--text-2);
+  max-width:440px;line-height:1.8;margin-bottom:2.5rem;
+}
+.hero-cta{display:flex;gap:0.9rem;flex-wrap:wrap;}
+
+.btn{
+  display:inline-flex;align-items:center;gap:0.45rem;
+  padding:0.75rem 1.8rem;border-radius:999px;
+  font-family:var(--font-b);font-size:0.875rem;font-weight:500;
+  text-decoration:none;cursor:pointer;border:none;
+  transition:all .22s ease;
+}
+.btn-glow{
+  background:linear-gradient(135deg,var(--blue),var(--violet));
+  color:#fff;
+  box-shadow:0 0 22px rgba(79,127,255,0.45);
+}
+.btn-glow:hover{box-shadow:0 0 36px rgba(79,127,255,0.65);transform:translateY(-2px);}
+.btn-glass{
+  background:var(--glass);
+  backdrop-filter:blur(12px);
+  -webkit-backdrop-filter:blur(12px);
+  color:var(--text-1);
+  border:1px solid var(--glass-border);
+}
+.btn-glass:hover{background:var(--glass-hover);border-color:var(--glass-border-hover);transform:translateY(-2px);}
+
+/* Hero Visual */
+.hero-visual{
+  display:flex;align-items:center;justify-content:center;
+  position:relative;
+}
+.hero-avatar-wrap{position:relative;width:380px;height:380px;}
+.hero-avatar-ring{
+  position:absolute;top:50%;left:50%;
+  width:290px;height:290px;
+  transform:translate(-50%,-50%);
+  border-radius:50%;
+  background:linear-gradient(135deg,rgba(79,127,255,0.2),rgba(167,139,250,0.2));
+  backdrop-filter:blur(20px);
+  -webkit-backdrop-filter:blur(20px);
+  border:1px solid rgba(255,255,255,0.18);
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 0 60px rgba(79,127,255,0.25),inset 0 0 40px rgba(167,139,250,0.1);
+}
+.hero-initials{
+  font-family:var(--font-d);font-size:5.5rem;font-weight:800;
+  letter-spacing:-0.05em;
+  background:linear-gradient(135deg,#fff,var(--blue-bright));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.hero-pill{
+  position:absolute;
+  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  background:rgba(255,255,255,0.08);
+  border:1px solid rgba(255,255,255,0.18);
+  border-radius:999px;
+  padding:0.55rem 1.1rem;
+  font-size:0.78rem;font-weight:500;color:var(--text-1);
+  display:flex;align-items:center;gap:0.45rem;
+  white-space:nowrap;
+  box-shadow:0 4px 24px rgba(0,0,0,0.3);
+  animation:float 4s ease-in-out infinite alternate;
+}
+.pill-1{top:12px;right:10px;animation-delay:0s;}
+.pill-2{bottom:50px;left:0;animation-delay:1.4s;}
+.pill-3{top:60px;left:10px;animation-delay:0.7s;}
+.pdot{width:7px;height:7px;border-radius:50%;}
+@keyframes float{to{transform:translateY(-8px)}}
+
+/* ── SECTION ── */
+section{position:relative;z-index:1;padding:6rem 3rem;}
+.section-label{
+  font-size:0.7rem;font-weight:600;letter-spacing:0.18em;
+  text-transform:uppercase;color:var(--blue-bright);
+  margin-bottom:0.6rem;
+}
+.section-title{
+  font-family:var(--font-d);
+  font-size:clamp(2rem,3.5vw,2.9rem);
+  font-weight:700;letter-spacing:-0.03em;line-height:1.1;
+  margin-bottom:0.6rem;
+  background:linear-gradient(135deg,#fff 50%,var(--text-2));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.section-sub{
+  font-size:0.95rem;color:var(--text-2);font-weight:300;
+  max-width:540px;margin-bottom:3.5rem;line-height:1.75;
+}
+
+/* ── SKILLS ── */
+.skills-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:1rem;
+}
+.skill-block{
+  background:var(--glass);
+  backdrop-filter:blur(18px) saturate(160%);
+  -webkit-backdrop-filter:blur(18px) saturate(160%);
+  border:1px solid var(--glass-border);
+  border-radius:var(--radius-lg);
+  padding:1.75rem;
+  transition:all .25s ease;
+}
+.skill-block:hover{
+  background:var(--glass-hover);
+  border-color:rgba(79,127,255,0.4);
+  transform:translateY(-4px);
+  box-shadow:0 12px 40px rgba(79,127,255,0.15);
+}
+.skill-icon{font-size:1.6rem;margin-bottom:0.9rem;}
+.skill-block h3{
+  font-family:var(--font-d);font-size:0.78rem;font-weight:600;
+  letter-spacing:0.1em;text-transform:uppercase;
+  color:var(--text-3);margin-bottom:0.8rem;
+}
+.skill-tags{display:flex;flex-wrap:wrap;gap:0.4rem;}
+.skill-tag{
+  font-size:0.78rem;font-weight:400;
+  background:rgba(79,127,255,0.12);
+  color:rgba(160,185,255,0.9);
+  padding:0.3rem 0.75rem;border-radius:999px;
+  border:1px solid rgba(79,127,255,0.2);
+  transition:all .2s;
+}
+.skill-tag:hover{background:rgba(79,127,255,0.22);border-color:rgba(79,127,255,0.4);}
+
+/* ── PROJECTS ── */
+.projects-grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));
+  gap:1.25rem;
+}
+.project-card{
+  background:var(--glass);
+  backdrop-filter:blur(22px) saturate(170%);
+  -webkit-backdrop-filter:blur(22px) saturate(170%);
+  border:1px solid var(--glass-border);
+  border-radius:var(--radius-xl);
+  padding:2rem;
+  transition:all .3s ease;
+  position:relative;overflow:hidden;
+}
+.project-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,var(--blue),var(--violet));
+  opacity:0;transition:opacity .3s;
+}
+.project-card:nth-child(2)::before{background:linear-gradient(90deg,var(--orange),var(--violet));}
+.project-card:hover{
+  background:var(--glass-hover);
+  border-color:rgba(107,147,255,0.35);
+  transform:translateY(-6px);
+  box-shadow:0 24px 60px rgba(0,0,0,0.35),0 0 40px rgba(79,127,255,0.1);
+}
+.project-card:hover::before{opacity:1;}
+.project-type{
+  font-size:0.7rem;font-weight:600;letter-spacing:0.12em;
+  text-transform:uppercase;color:var(--blue-bright);margin-bottom:0.75rem;
+}
+.project-card:nth-child(2) .project-type{color:var(--orange);}
+.project-title{
+  font-family:var(--font-d);font-size:1.3rem;font-weight:700;
+  letter-spacing:-0.02em;margin-bottom:0.9rem;line-height:1.25;
+  color:var(--text-1);
+}
+.project-desc{font-size:0.875rem;color:var(--text-2);line-height:1.7;margin-bottom:1.25rem;}
+.project-points{list-style:none;margin-bottom:1.5rem;}
+.project-points li{
+  font-size:0.84rem;color:var(--text-2);padding:0.3rem 0 0.3rem 1.25rem;
+  position:relative;line-height:1.55;
+}
+.project-points li::before{
+  content:'▹';position:absolute;left:0;
+  color:var(--blue-bright);font-size:0.8rem;
+}
+.project-card:nth-child(2) .project-points li::before{color:var(--orange);}
+.project-tech{display:flex;flex-wrap:wrap;gap:0.4rem;}
+.tech-badge{
+  font-size:0.73rem;font-weight:500;
+  background:rgba(255,255,255,0.06);color:var(--text-2);
+  padding:0.26rem 0.7rem;border-radius:999px;
+  border:1px solid rgba(255,255,255,0.1);
+}
+
+/* ── EDUCATION ── */
+.edu-timeline{max-width:680px;}
+.edu-item{
+  display:grid;grid-template-columns:80px 1fr;
+  gap:1.25rem;margin-bottom:1.5rem;align-items:start;
+}
+.edu-year{
+  font-family:var(--font-d);font-size:0.78rem;font-weight:700;
+  color:var(--text-3);letter-spacing:0.05em;padding-top:0.1rem;
+}
+.edu-content{
+  background:var(--glass);
+  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  border:1px solid var(--glass-border);
+  border-radius:var(--radius-lg);
+  padding:1.25rem 1.5rem;
+  transition:all .25s;
+}
+.edu-content:hover{
+  background:var(--glass-hover);border-color:rgba(107,147,255,0.3);
+  transform:translateX(4px);
+}
+.edu-degree{
+  font-family:var(--font-d);font-size:1rem;font-weight:700;
+  letter-spacing:-0.01em;margin-bottom:0.25rem;color:var(--text-1);
+}
+.edu-institute{font-size:0.85rem;color:var(--text-2);margin-bottom:0.3rem;}
+.edu-score{
+  font-size:0.78rem;font-weight:600;
+  color:var(--blue-bright);
+  background:rgba(79,127,255,0.12);
+  border:1px solid rgba(79,127,255,0.2);
+  padding:0.2rem 0.65rem;border-radius:999px;
+  display:inline-block;
+}
+
+/* ── EXTRAS ── */
+.extras-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem;}
+.extra-card{
+  background:var(--glass);
+  backdrop-filter:blur(18px) saturate(160%);
+  -webkit-backdrop-filter:blur(18px) saturate(160%);
+  border:1px solid var(--glass-border);
+  border-radius:var(--radius-xl);
+  padding:1.75rem;
+}
+.extra-card h3{
+  font-family:var(--font-d);font-size:1rem;font-weight:700;
+  letter-spacing:-0.01em;margin-bottom:1.25rem;color:var(--text-1);
+  display:flex;align-items:center;gap:0.5rem;
+}
+.extra-item{
+  display:flex;align-items:flex-start;gap:0.75rem;
+  padding:0.7rem 0;border-bottom:1px solid rgba(255,255,255,0.06);
+}
+.extra-item:last-child{border-bottom:none;}
+.extra-icon{
+  width:34px;height:34px;border-radius:10px;
+  background:rgba(79,127,255,0.1);
+  border:1px solid rgba(79,127,255,0.18);
+  display:flex;align-items:center;justify-content:center;
+  font-size:0.9rem;flex-shrink:0;
+}
+.extra-text{font-size:0.845rem;color:var(--text-2);line-height:1.45;}
+.extra-text strong{color:var(--text-1);font-weight:500;display:block;margin-bottom:0.1rem;}
+
+/* ── STRENGTHS ── */
+.strengths-row{
+  display:flex;flex-wrap:wrap;gap:0.75rem;margin-top:2rem;
+}
+.strength-chip{
+  display:flex;align-items:center;gap:0.5rem;
+  background:var(--glass);
+  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  border:1px solid var(--glass-border);
+  border-radius:999px;
+  padding:0.55rem 1.2rem;
+  font-size:0.875rem;font-weight:400;color:var(--text-1);
+  transition:all .2s;
+}
+.strength-chip:hover{background:var(--glass-hover);border-color:rgba(107,147,255,0.4);transform:scale(1.03);}
+.chip-dot{width:8px;height:8px;border-radius:50%;}
+
+/* ── CONTACT ── */
+#contact{text-align:center;padding:7rem 3rem;}
+#contact .section-label{color:var(--violet);}
+#contact .section-title{
+  background:linear-gradient(135deg,#fff,var(--violet));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.contact-sub{
+  font-size:1rem;color:var(--text-2);font-weight:300;
+  max-width:420px;margin:0 auto 2.5rem;line-height:1.75;
+}
+.contact-links{
+  display:flex;justify-content:center;gap:1rem;flex-wrap:wrap;
+}
+.contact-link{
+  display:inline-flex;align-items:center;gap:0.6rem;
+  padding:0.8rem 1.75rem;
+  background:var(--glass);
+  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  border:1px solid var(--glass-border);
+  border-radius:999px;
+  font-size:0.875rem;font-weight:500;color:var(--text-1);
+  text-decoration:none;
+  transition:all .22s;
+}
+.contact-link:hover{
+  background:rgba(79,127,255,0.18);
+  border-color:rgba(107,147,255,0.45);
+  transform:translateY(-3px);
+  box-shadow:0 10px 30px rgba(79,127,255,0.2);
+}
+
+/* ── DIVIDER ── */
+.glass-divider{
+  height:1px;
+  background:linear-gradient(90deg,transparent,var(--glass-border),transparent);
+  margin:0 3rem;
+}
+
+/* ── FOOTER ── */
+footer{
+  text-align:center;padding:1.5rem;
+  font-size:0.78rem;color:var(--text-3);
+  border-top:1px solid rgba(255,255,255,0.05);
+}
+
+/* ── ANIMATIONS ── */
+.fade-up{opacity:0;transform:translateY(30px);transition:opacity 0.65s ease,transform 0.65s ease;}
+.fade-up.visible{opacity:1;transform:translateY(0);}
+
+@media(max-width:768px){
+  nav{padding:0.9rem 1.25rem;}
+  .nav-links{display:none;}
+  .hero{grid-template-columns:1fr;padding:7rem 1.25rem 4rem;text-align:center;}
+  .hero-desc{margin:0 auto 2rem;}
+  .hero-cta{justify-content:center;}
+  .hero-visual{display:none;}
+  section{padding:4rem 1.25rem;}
+  .extras-grid{grid-template-columns:1fr;}
+  .edu-item{grid-template-columns:1fr;gap:0.35rem;}
+}
+</style>
+</head>
+<body>
+
+<div class="bg-orbs">
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+</div>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#">VP.</a>
+  <ul class="nav-links">
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#extras">Certs</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div>
+    <div class="hero-available">
+      <span class="pulse"></span> Open to Opportunities
+    </div>
+    <h1 class="hero-name">Vinod<br/>Pedakota</h1>
+    <p class="hero-role">MCA Graduate &nbsp;·&nbsp; Java Full Stack Developer</p>
+    <p class="hero-desc">
+      Building scalable, production-ready web applications using Spring Boot, RESTful APIs, and microservices architecture. Eager to contribute and grow in a great team.
+    </p>
+    <div class="hero-cta">
+      <a href="#projects" class="btn btn-glow">View Projects ↓</a>
+      <a href="#contact" class="btn btn-glass">Get in Touch</a>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="hero-avatar-wrap">
+      <div class="hero-avatar-ring">
+        <span class="hero-initials">VP</span>
+      </div>
+      <div class="hero-pill pill-1">
+        <span class="pdot" style="background:#4f7fff;"></span> Spring Boot
+      </div>
+      <div class="hero-pill pill-2">
+        <span class="pdot" style="background:#22d3ee;"></span> Java Full Stack
+      </div>
+      <div class="hero-pill pill-3">
+        <span class="pdot" style="background:#a78bfa;"></span> Microservices
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="glass-divider"></div>
+
+<!-- SKILLS -->
+<section id="skills">
+  <p class="section-label fade-up">Expertise</p>
+  <h2 class="section-title fade-up">Technical Skills</h2>
+  <p class="section-sub fade-up">A focused stack around Java, Spring ecosystem, and modern backend development.</p>
+  <div class="skills-grid">
+    <div class="skill-block fade-up">
+      <div class="skill-icon">☕</div>
+      <h3>Languages</h3>
+      <div class="skill-tags">
+        <span class="skill-tag">Java</span>
+        <span class="skill-tag">SQL</span>
+      </div>
+    </div>
+    <div class="skill-block fade-up">
+      <div class="skill-icon">🌐</div>
+      <h3>Web Technologies</h3>
+      <div class="skill-tags">
+        <span class="skill-tag">HTML5</span>
+        <span class="skill-tag">CSS3</span>
+        <span class="skill-tag">JavaScript</span>
+      </div>
+    </div>
+    <div class="skill-block fade-up">
+      <div class="skill-icon">⚙️</div>
+      <h3>Frameworks</h3>
+      <div class="skill-tags">
+        <span class="skill-tag">Spring Boot</span>
+        <span class="skill-tag">Spring Data JPA</span>
+        <span class="skill-tag">Microservices</span>
+        <span class="skill-tag">RESTful API</span>
+        <span class="skill-tag">Servlets</span>
+        <span class="skill-tag">JSP</span>
+        <span class="skill-tag">JDBC</span>
+      </div>
+    </div>
+    <div class="skill-block fade-up">
+      <div class="skill-icon">🗄️</div>
+      <h3>Database &amp; Tools</h3>
+      <div class="skill-tags">
+        <span class="skill-tag">Oracle</span>
+        <span class="skill-tag">Eclipse IDE</span>
+        <span class="skill-tag">VS Code</span>
+        <span class="skill-tag">Postman</span>
+        <span class="skill-tag">Git</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="glass-divider"></div>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <p class="section-label fade-up">Work</p>
+  <h2 class="section-title fade-up">Projects</h2>
+  <p class="section-sub fade-up">End-to-end applications built with clean architecture and real-world usability.</p>
+  <div class="projects-grid">
+    <div class="project-card fade-up">
+      <p class="project-type">Mini Project · Jan 2025</p>
+      <h3 class="project-title">Employee CRUD Web Application</h3>
+      <p class="project-desc">A full-featured employee management system enabling seamless Create, Read, Update, and Delete operations.</p>
+      <ul class="project-points">
+        <li>Implemented RESTful API with Spring Boot and Oracle DB for data persistence</li>
+        <li>Created intuitive UI with HTML and CSS for smooth interaction</li>
+        <li>Applied MVC architecture for scalability and maintainability</li>
+      </ul>
+      <div class="project-tech">
+        <span class="tech-badge">Java</span>
+        <span class="tech-badge">Spring Boot</span>
+        <span class="tech-badge">Spring Data JPA</span>
+        <span class="tech-badge">Oracle</span>
+        <span class="tech-badge">HTML/CSS</span>
+        <span class="tech-badge">Eclipse</span>
+      </div>
+    </div>
+    <div class="project-card fade-up">
+      <p class="project-type">Major Project · Sep 2025</p>
+      <h3 class="project-title">E-Commerce Web Application</h3>
+      <p class="project-desc">A dynamic e-commerce platform supporting product listing, cart management, and order processing via microservices.</p>
+      <ul class="project-points">
+        <li>Integrated RESTful APIs and microservices for auth, product data, and orders</li>
+        <li>Improved backend performance through optimized SQL query evaluation</li>
+        <li>Collaborated via Git for version control and team project management</li>
+      </ul>
+      <div class="project-tech">
+        <span class="tech-badge">Java</span>
+        <span class="tech-badge">Spring Boot</span>
+        <span class="tech-badge">Microservices</span>
+        <span class="tech-badge">Oracle</span>
+        <span class="tech-badge">JavaScript</span>
+        <span class="tech-badge">Git</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="glass-divider"></div>
+
+<!-- EDUCATION -->
+<section id="education">
+  <p class="section-label fade-up">Background</p>
+  <h2 class="section-title fade-up">Education</h2>
+  <p class="section-sub fade-up">Academic journey through computer science and applications.</p>
+  <div class="edu-timeline">
+    <div class="edu-item fade-up">
+      <span class="edu-year">2024</span>
+      <div class="edu-content">
+        <p class="edu-degree">Master of Computer Applications (MCA)</p>
+        <p class="edu-institute">VIIT, Visakhapatnam</p>
+        <span class="edu-score">CGPA: 8.07</span>
+      </div>
+    </div>
+    <div class="edu-item fade-up">
+      <span class="edu-year">2022</span>
+      <div class="edu-content">
+        <p class="edu-degree">B.Sc — Computer Applications</p>
+        <p class="edu-institute">SSSS Degree College, Vizianagaram</p>
+        <span class="edu-score">CGPA: 7.89</span>
+      </div>
+    </div>
+    <div class="edu-item fade-up">
+      <span class="edu-year">2019</span>
+      <div class="edu-content">
+        <p class="edu-degree">Intermediate (MPC)</p>
+        <p class="edu-institute">Board of Intermediate</p>
+        <span class="edu-score">Score: 8.07 / 10</span>
+      </div>
+    </div>
+    <div class="edu-item fade-up">
+      <span class="edu-year">2017</span>
+      <div class="edu-content">
+        <p class="edu-degree">SSC (Class X)</p>
+        <p class="edu-institute">Board of Andhra Pradesh</p>
+        <span class="edu-score">Score: 8.7 / 10</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="glass-divider"></div>
+
+<!-- CERTIFICATIONS & ACHIEVEMENTS -->
+<section id="extras">
+  <p class="section-label fade-up">Recognition</p>
+  <h2 class="section-title fade-up">Certifications &amp; Achievements</h2>
+  <p class="section-sub fade-up">Continuous learning and competitive milestones.</p>
+  <div class="extras-grid">
+    <div class="extra-card fade-up">
+      <h3>🎓 Certifications</h3>
+      <div class="extra-item">
+        <div class="extra-icon">📘</div>
+        <div class="extra-text">
+          <strong>Introduction to Java</strong>Coursera — Jan 2023
+        </div>
+      </div>
+      <div class="extra-item">
+        <div class="extra-icon">🛡️</div>
+        <div class="extra-text">
+          <strong>Cisco Cyber Suraksha</strong>Cisco — Mar 2023
+        </div>
+      </div>
+      <div class="extra-item">
+        <div class="extra-icon">💻</div>
+        <div class="extra-text">
+          <strong>Java Full Stack</strong>Naresh IT — Sep 2025
+        </div>
+      </div>
+    </div>
+    <div class="extra-card fade-up">
+      <h3>🏆 Achievements</h3>
+      <div class="extra-item">
+        <div class="extra-icon">🏐</div>
+        <div class="extra-text">
+          <strong>Volleyball Tournament Winner</strong>Yuva Tarang Fest, 2023
+        </div>
+      </div>
+      <div class="extra-item">
+        <div class="extra-icon">🏐</div>
+        <div class="extra-text">
+          <strong>Middle Blocker — VIIT Volleyball Team</strong>Quick attacks, blocking &amp; defensive plays
+        </div>
+      </div>
+      <div class="extra-item">
+        <div class="extra-icon">⭐</div>
+        <div class="extra-text">
+          <strong>HackerRank — 3 Stars (Java)</strong>Competitive programming rating
+        </div>
+      </div>
+      <div class="extra-item">
+        <div class="extra-icon">⭐</div>
+        <div class="extra-text">
+          <strong>CodeChef — 3 Stars (Problem Solving)</strong>Algorithm and data structure challenges
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Strengths -->
+  <div style="margin-top:3rem;">
+    <p class="section-label fade-up" style="margin-bottom:0.4rem;">Strengths</p>
+    <div class="strengths-row fade-up">
+      <span class="strength-chip"><span class="chip-dot" style="background:#22d3ee;"></span> Enthusiastic &amp; Positive Attitude</span>
+      <span class="strength-chip"><span class="chip-dot" style="background:#a78bfa;"></span> Adaptable &amp; Quick Learner</span>
+      <span class="strength-chip"><span class="chip-dot" style="background:#4f7fff;"></span> Dedicated &amp; Hardworking</span>
+    </div>
+  </div>
+</section>
+
+<div class="glass-divider"></div>
+
+<!-- CONTACT -->
+<section id="contact">
+  <p class="section-label">Let's Connect</p>
+  <h2 class="section-title">Get in Touch</h2>
+  <p class="contact-sub">Open to fresher opportunities, collaborations, and conversations. Feel free to reach out!</p>
+  <div class="contact-links">
+    <a class="contact-link" href="mailto:vinodpedakota9@gmail.com">✉️ vinodpedakota9@gmail.com</a>
+    <a class="contact-link" href="tel:+916301968704">📞 +91 6301 968704</a>
+    <a class="contact-link" href="https://linkedin.com/in/vinod-pedakota-37793a209/" target="_blank" rel="noopener">🔗 LinkedIn</a>
+  </div>
+</section>
+
+<footer>© 2025 Vinod Pedakota — Java Full Stack Developer</footer>
+
+<script>
+const obs = new IntersectionObserver((entries) => {
+  entries.forEach((e, i) => {
+    if (e.isIntersecting) setTimeout(() => e.target.classList.add('visible'), i * 90);
+  });
+}, { threshold: 0.1 });
+document.querySelectorAll('.fade-up').forEach(el => obs.observe(el));
+</script>
+</body>
+</html>
